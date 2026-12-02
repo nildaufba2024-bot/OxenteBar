@@ -13,6 +13,7 @@
   const norm=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
   const price=p=>!T.fresh?'<span class="price-offline">Preço sob consulta ao reconectar</span>':p.pricePromo!=null?'<s>'+T.money(p.price)+'</s> '+T.money(p.pricePromo):T.money(p.price);
   const photo=p=>p.imageUrl==='photo:none'?{url:'',illustrative:false}:p.imageUrl?{url:T.imageUrl(p.imageUrl),illustrative:!!p.imageIllustrative}:{...(window.OXENTE_PHOTOS?.[p.id]||{}),url:window.OXENTE_PHOTOS?.[p.id]?.url||''};
+  const spriteImage=(image,label,dialog=false)=>'<span class="'+(dialog?'dialog-main-photo ':'')+'product-photo-sprite" role="img" aria-label="Imagem de '+label+'" style="background-image:url('+e(image.url)+');background-position:'+e(image.sprite)+'"></span>';
   const isOfficialLogo=url=>url?.endsWith('/oxente-logo-cliente.png');
   const beerArtwork={
     'cervejas-098':'heineken-long-330ml','cervejas-099':'corona-long-330ml',
@@ -57,7 +58,7 @@
     const description=e(p.shortDescription||p.description||'');
     return '<article class="product-card '+(p.category==='cervejas'?'product-card--beer ':'')+(p.category==='refrigerantes'?'product-card--soda ':'')+(p.featured?'product-card--featured ':'')+(p.unavailable&&T.fresh?'is-unavailable ':'')+(!img?'product-card--no-image':'')+'">'+
       '<button type="button" class="product-open" data-product="'+e(p.id)+'" aria-label="Ver detalhes de '+label+'">'+
-      (img?'<div class="product-image"><img src="'+e(img)+'"'+imageSources+' alt="'+(isOfficialLogo(img)?'Logomarca oficial do Oxente':'Imagem de '+label)+'" loading="lazy" decoding="async" width="640" height="480"></div>':missingPhoto)+
+      (img?'<div class="product-image">'+(image.sprite?spriteImage(image,label):'<img src="'+e(img)+'"'+imageSources+' alt="'+(isOfficialLogo(img)?'Logomarca oficial do Oxente':'Imagem de '+label)+'" loading="lazy" decoding="async" width="640" height="480">')+'</div>':missingPhoto)+
       '<div class="product-info">'+(p.featured?'<span class="product-badge">DESTAQUE</span>':'')+
       '<div class="product-title"><h3>'+label+'</h3></div>'+
       (description?'<p>'+description+'</p>':'')+
@@ -152,7 +153,7 @@
     dialog.classList.toggle('product-dialog--no-photo',!main&&!gallery.length);
     dialog.classList.toggle('product-dialog--beer',p.category==='cervejas');
     document.querySelector('#dialogContent').innerHTML=
-      (main||gallery.length?'<div class="dialog-media">'+(main?'<img class="dialog-main-photo" src="'+e(main)+'" alt="'+(isOfficialLogo(main)?'Logomarca oficial do Oxente':'Imagem de '+e(p.name))+'" width="800" height="600">':'')+
+      (main||gallery.length?'<div class="dialog-media">'+(main?(image.sprite&&p.category!=='cervejas'?spriteImage(image,e(p.name),true):'<img class="dialog-main-photo" src="'+e(main)+'" alt="'+(isOfficialLogo(main)?'Logomarca oficial do Oxente':'Imagem de '+e(p.name))+'" width="800" height="600">'):'')+
         (gallery.length?'<div class="dialog-gallery">'+gallery.map(url=>'<img src="'+e(url)+'" alt="Foto adicional de '+e(p.name)+'">').join('')+'</div>':'')+'</div>':'')+
       '<div class="dialog-details"><p class="eyebrow">'+e(cat?.label||'')+'</p><h2 id="dialogTitle">'+e(p.name)+'</h2>'+
       '<div class="dialog-price">'+price(p)+(p.unavailable&&T.fresh?'<span>INDISPONÍVEL</span>':'')+'</div>'+

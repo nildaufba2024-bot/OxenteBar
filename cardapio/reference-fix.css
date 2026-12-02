@@ -422,3 +422,8 @@ body.menu-page::before{
   .menu-page .feature-card--approved.is-touch-preview .feature-go,
   .menu-page .feature-card--approved:focus-visible .feature-go{transform:none}
 }
+
+/* Cada porção mostra a sua fotografia dentro da colagem original enviada pelo cliente. */
+.menu-page .product-photo-sprite{display:block;background-size:549.0196% 301.9608%;background-repeat:no-repeat;background-color:#27140b}
+.menu-page .product-image .product-photo-sprite{position:absolute;inset:0}
+.menu-page .dialog-media .dialog-main-photo.product-photo-sprite{width:100%;height:auto;min-height:0;aspect-ratio:1}
