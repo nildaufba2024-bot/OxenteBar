@@ -134,7 +134,9 @@
     const state=T.get(),p=state.products.find(x=>x.id===id);
     if(!p)return;
     const cat=state.categories.find(c=>c.id===p.category);
-    const image=photo(p),main=p.category==='cervejas'?beerImage(p):image.url,gallery=(p.gallery||[]).map(T.imageUrl).filter(Boolean);
+    const image=photo(p),main=p.category==='cervejas'?beerImage(p):image.url;
+    const localGallery=!p.imageUrl?(window.OXENTE_PHOTOS?.[p.id]?.gallery||[]):[];
+    const gallery=((p.gallery||[]).length?p.gallery:localGallery).map(T.imageUrl).filter(Boolean);
     const baseDescription=(p.fullDescription||p.description||'').trim();
     const categoryNote=(cat?.description||'').trim();
     const description=[baseDescription,categoryNote&&!norm(baseDescription).includes(norm(categoryNote))?categoryNote:''].filter(Boolean).join(' ');

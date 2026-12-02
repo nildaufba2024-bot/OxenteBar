@@ -1,4 +1,4 @@
-const VERSION = 'oxente-visual-75';
+const VERSION = 'oxente-visual-82';
 const STATIC = `${VERSION}-static`;
 const IMAGES = `${VERSION}-images`;
 const SHELL = [
